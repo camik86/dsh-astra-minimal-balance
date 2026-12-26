@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const BASE = '/dsh-minimal-balance';
+const BASE = '/dsh-astra-minimal-balance';
 
 const DEFAULTS = {
   enabled: true,
@@ -68,7 +68,7 @@ function isPrivateClient(req) {
   return false;
 }
 
-export const name = 'dsh-minimal-balance';
+export const name = 'dsh-astra-minimal-balance';
 export const inject = ['webServer'];
 
 export function apply(ctx, rawConfig) {

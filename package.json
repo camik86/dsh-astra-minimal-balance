@@ -1,6 +1,6 @@
 {
-  "name": "dsh-minimal-balance",
-  "version": "1.0.0",
+  "name": "dsh-astra-minimal-balance",
+  "version": "1.1.0",
   "type": "module",
   "description": "DeepSeek balance badge in the DSH Web sidebar footer: live balance, peak/off-peak pricing indicator, low-balance warning. The API key stays on the host.",
   "license": "MIT",
@@ -15,9 +15,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/camik86/dsh-minimal-balance.git"
+    "url": "https://github.com/camik86/dsh-astra-minimal-balance.git"
   },
-  "homepage": "https://github.com/camik86/dsh-minimal-balance",
+  "homepage": "https://github.com/camik86/dsh-astra-minimal-balance",
   "engines": {
     "node": ">=22",
     "dsh": ">=0.2.0"

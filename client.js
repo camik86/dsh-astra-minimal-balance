@@ -9,7 +9,7 @@
  *   谷价 → 蓝   峰价 → 褐   欠费 → 红
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-minimal-balance',
+  id: 'dsh-astra-minimal-balance',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -19,7 +19,7 @@ window.__ModuleLoader__.load({
      * Balance endpoint candidates, tried in order; the first one that answers
      * with `ok: true` is remembered for later polls.
      *
-     * · `/dsh-minimal-balance` — the plugin's own host route (normal case).
+     * · `/dsh-astra-minimal-balance` — the plugin's own host route (normal case).
      * · `/dsh-balance-lan`     — optional LAN bridge, see lan/README.md. It is
      *   only needed where the host route is reachable from loopback alone and
      *   the host module cannot be hot-reloaded.
@@ -27,7 +27,7 @@ window.__ModuleLoader__.load({
      * Trying the native route first keeps the extra hop out of the normal
      * case; the bridge remains a fallback for LAN clients.
      */
-    const BASE_CANDIDATES = ['/dsh-minimal-balance', '/dsh-balance-lan'];
+    const BASE_CANDIDATES = ['/dsh-astra-minimal-balance', '/dsh-balance-lan'];
     let baseIndex = 0;
 
     /** 依次尝试候选地址，返回第一个 ok 的响应体。 */

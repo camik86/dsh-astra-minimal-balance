@@ -2,7 +2,7 @@
   "name": "dsh-minimal-balance-lan",
   "version": "1.0.0",
   "type": "module",
-  "description": "Optional LAN bridge for dsh-minimal-balance: forwards the balance route over loopback so LAN clients can read it when the upstream allows loopback only.",
+  "description": "Optional LAN bridge for dsh-astra-minimal-balance: forwards the balance route over loopback so LAN clients can read it when the upstream allows loopback only.",
   "license": "MIT",
   "keywords": [
     "dsh-plugin",
@@ -13,7 +13,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/camik86/dsh-minimal-balance.git",
+    "url": "https://github.com/camik86/dsh-astra-minimal-balance.git",
     "directory": "lan"
   },
   "engines": {

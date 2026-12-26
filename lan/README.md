@@ -1,11 +1,11 @@
-# dsh-minimal-balance-lan (optional)
+# dsh-minimal-balance-lan (optional bridge)
 
-A tiny bridge for deployments where `dsh-minimal-balance` is configured to
+A tiny bridge for deployments where `dsh-astra-minimal-balance` is configured to
 accept **loopback clients only**, yet the badge is viewed from a phone or
 tablet on the LAN.
 
 It registers `/dsh-balance-lan` and forwards the request to
-`/dsh-minimal-balance` over `127.0.0.1` on the same port that accepted the
+`/dsh-astra-minimal-balance` over `127.0.0.1` on the same port that accepted the
 connection (`req.socket.localPort` — no port configuration needed).
 
 ## Install
@@ -15,7 +15,7 @@ plugin_manager install_bundle ./lan        # from a local checkout
 dsh plugin --profile web add ./lan         # or via the CLI
 ```
 
-The main plugin's client tries `/dsh-minimal-balance` first and falls back to
+The main plugin's client tries `/dsh-astra-minimal-balance` first and falls back to
 this bridge automatically, so installing (or later removing) the bridge needs
 no client change.
 

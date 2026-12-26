@@ -1,9 +1,9 @@
 # One bundle, one row: the sidebar balance badge.
-# The host half serves /dsh-minimal-balance and resolves DEEPSEEK_API_KEY
+# The host half serves /dsh-astra-minimal-balance and resolves DEEPSEEK_API_KEY
 # through the DSH credentials service (env / .credentials.yaml fallbacks).
 - insert:
-    - id: dsh-minimal-balance
-      name: dsh-minimal-balance
+    - id: dsh-astra-minimal-balance
+      name: dsh-astra-minimal-balance
       config:
         enabled: true
         baseURL: https://api.deepseek.com

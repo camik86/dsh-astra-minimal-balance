@@ -1,5 +1,5 @@
 /**
- * Optional LAN bridge for dsh-minimal-balance.
+ * Optional LAN bridge for dsh-astra-minimal-balance.
  *
  * Why it exists: the balance route can be configured to allow only loopback
  * clients, while a phone or tablet on the same LAN reaches DSH through its LAN
@@ -11,7 +11,7 @@
  * be configured). The loopback hop satisfies a loopback-only upstream policy.
  *
  * Install it only when needed. If the upstream route already allows private
- * networks (the default of dsh-minimal-balance), this bridge is unnecessary.
+ * networks (the default of dsh-astra-minimal-balance), this bridge is unnecessary.
  */
 export const name = 'dsh-balance-lan';
 
@@ -21,7 +21,7 @@ export const inject = ['webServer'];
 const BASE = '/dsh-balance-lan';
 
 /** The real balance route path. */
-const UPSTREAM = '/dsh-minimal-balance';
+const UPSTREAM = '/dsh-astra-minimal-balance';
 
 export function apply(ctx) {
   ctx.effect(() => ctx.webServer.register({

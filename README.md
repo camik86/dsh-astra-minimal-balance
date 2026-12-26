@@ -1,8 +1,10 @@
-# dsh-minimal-balance
+# dsh-astra-minimal-balance
 
 在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的 Web 侧边栏底部、**「设置」按钮正上方**显示 DeepSeek 账户余额。极简、只读、无遥测，API key 永远不下发浏览器。
 
 > 社区插件，不是 DeepSeek 官方产品。
+>
+> 从 v1.1.0 起本项目改名为 `dsh-astra-minimal-balance`（原名 `dsh-minimal-balance`）；API 路由也改为 `/dsh-astra-minimal-balance`。
 
 ## 功能
 
@@ -19,13 +21,13 @@
 
 ```bash
 # 插件管理器（推荐，npm 发布后）
-plugin_manager install_bundle dsh-minimal-balance
+plugin_manager install_bundle dsh-astra-minimal-balance
 
 # 直接从 GitHub（无需 npm）
-plugin_manager install_bundle github:camik86/dsh-minimal-balance
+plugin_manager install_bundle github:camik86/dsh-astra-minimal-balance
 
 # 或 CLI
-dsh plugin --profile web add dsh-minimal-balance
+dsh plugin --profile web add dsh-astra-minimal-balance
 ```
 
 安装后在 `dsh web` 侧边栏底部即可看到；改配置可能需要重启一次 `dsh web`。
@@ -42,11 +44,11 @@ dsh plugin --profile web add dsh-minimal-balance
 
 ## 配置项
 
-在 profile 的 `cordis.patch.yml` 里覆盖 `dsh-minimal-balance` 这一行：
+在 profile 的 `cordis.patch.yml` 里覆盖 `dsh-astra-minimal-balance` 这一行：
 
 ```yaml
-- id: dsh-minimal-balance
-  name: dsh-minimal-balance
+- id: dsh-astra-minimal-balance
+  name: dsh-astra-minimal-balance
   config:
     enabled: true                  # 总开关
     baseURL: https://api.deepseek.com
@@ -58,7 +60,7 @@ dsh plugin --profile web add dsh-minimal-balance
 
 ## 安全模型
 
-- 浏览器端只调用同源路由 `/dsh-minimal-balance`，拿到的是金额，不是 key
+- 浏览器端只调用同源路由 `/dsh-astra-minimal-balance`，拿到的是金额，不是 key
 - 默认只允许**私有网段**客户端读取（loopback、10/8、172.16/12、192.168/16、link-local、IPv6 ULA、CGNAT/Tailscale 100.64/10）；公网地址返回 403
 - 认证由 DSH 自身的连接校验 + 启动 token 负责，本插件不新增鉴权层
 - 若通过受信反向代理对外暴露 DSH，再考虑 `allowPublicClients: true`
@@ -71,7 +73,7 @@ dsh plugin --profile web add dsh-minimal-balance
 
 | 路径 | 作用 |
 |---|---|
-| `index.js` | Host 半：`/dsh-minimal-balance` 路由、凭据解析、上游请求与缓存 |
+| `index.js` | Host 半：`/dsh-astra-minimal-balance` 路由、凭据解析、上游请求与缓存 |
 | `client.js` | Client 半：侧边栏 `sidebar.footer.action` 徽章、峰谷/低余额状态 |
 | `cordis.patch.yml` | 插件行与默认配置 |
 | `locale/*.json` | 插件显示名/描述 |
@@ -90,5 +92,5 @@ A minimal community plugin for DeepSeek Harness: shows the DeepSeek account bala
 - The API key never leaves the host: the browser only receives the balance amount.
 - Read access is limited to private-network clients by default (loopback, RFC1918, link-local, IPv6 ULA, Tailscale/CGNAT). Public clients get 403 unless `allowPublicClients: true` (only behind your own authenticated proxy).
 - Peak pricing follows Beijing time: workdays 09:00–12:00 and 14:00–18:00 are peak; weekends and Chinese public holidays are off-peak (2026 holiday table bundled, update yearly).
-- Install: `plugin_manager install_bundle dsh-minimal-balance`; configure `DEEPSEEK_API_KEY` through DSH credentials, the environment, or `$DSH_HOME/.credentials.yaml`.
+- Install: `plugin_manager install_bundle dsh-astra-minimal-balance`; configure `DEEPSEEK_API_KEY` through DSH credentials, the environment, or `$DSH_HOME/.credentials.yaml`.
 - No telemetry, no third-party requests. MIT licensed.
