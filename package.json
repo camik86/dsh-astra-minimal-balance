@@ -1,6 +1,6 @@
 {
   "name": "dsh-astra-minimal-balance",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "description": "DeepSeek balance badge in the DSH Web sidebar footer: live balance, peak/off-peak pricing indicator, low-balance warning. The API key stays on the host.",
   "license": "MIT",
