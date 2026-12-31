@@ -1,4 +1,4 @@
-# dsh-astra-minimal-balance
+# 侧边栏余额 · dsh-astra-minimal-balance
 
 在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的 Web 侧边栏底部、**「设置」按钮正上方**显示 DeepSeek 账户余额。极简、只读、无遥测，API key 永远不下发浏览器。
 
